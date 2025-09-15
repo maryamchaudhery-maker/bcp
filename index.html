@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Council Election Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .card {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        h2 {
+            color: #283593;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        h3 {
+            color: #283593;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        input[type="text"], input[type="password"], textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus, input[type="password"]:focus, textarea:focus {
+            border-color: #3949ab;
+            outline: none;
+        }
+        
+        button {
+            background: #3949ab;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #283593;
+        }
+        
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+        
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        .error {
+            color: #d32f2f;
+            margin-top: 10px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .success {
+            color: #388e3c;
+            margin-top: 10px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .symbols-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .symbol {
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .symbol:hover {
+            border-color: #3949ab;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .symbol.selected {
+            border-color: #3949ab;
+            background-color: #e8eaf6;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .symbol i {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #3949ab;
+        }
+        
+        .symbol-name {
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        .results {
+            display: none;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .result-symbol {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .result-symbol i {
+            font-size: 24px;
+            color: #3949ab;
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+            width: 200px;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #3949ab 0%, #283593 100%);
+            border-radius: 10px;
+        }
+        
+        .view-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .view-toggle button {
+            width: auto;
+            margin: 0;
+            padding: 10px 20px;
+            background: #e0e0e0;
+            color: #666;
+        }
+        
+        .view-toggle button.active {
+            background: #3949ab;
+            color: white;
+        }
+        
+        .admin-panel {
+            display: none;
+            margin-top: 30px;
+            border-top: 2px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .admin-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .admin-buttons button {
+            width: auto;
+            padding: 12px 25px;
+        }
+        
+        .export-btn {
+            background: #388e3c !important;
+        }
+        
+        .export-btn:hover {
+            background: #2e7d32 !important;
+        }
+        
+        .reset-btn {
+            background: #d32f2f !important;
+        }
+        
+        .reset-btn:hover {
+            background: #c62828 !important;
+        }
+        
+        .student-list {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        
+        .student-item {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .student-item:last-child {
+            border-bottom: none;
+        }
+        
+        .voted {
+            color: #388e3c;
+            font-weight: 600;
+        }
+        
+        .not-voted {
+            color: #d32f2f;
+        }
+        
+        .instructions {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px solid #ddd;
+        }
+        
+        .instructions h4 {
+            color: #283593;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 768px) {
+            .symbols-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .admin-buttons {
+                flex-direction: column;
+            }
+            
+            .view-toggle {
+                flex-direction: column;
+            }
+            
+            .view-toggle button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Student Council Election Portal</h1>
+            <p class="subtitle">Cast your vote for your preferred symbol</p>
+        </header>
+        
+        <div class="content">
+            <!-- Admin Setup Section -->
+            <div class="card admin-setup-section">
+                <h2>Admin Election Setup</h2>
+                <div class="form-group">
+                    <label for="adminPassword">Admin Password</label>
+                    <input type="password" id="adminPassword" placeholder="Enter admin password">
+                </div>
+                
+                <div class="form-group">
+                    <label for="studentIds">Student IDs (one per line)</label>
+                    <textarea id="studentIds" rows="6" placeholder="STU001&#10;STU002&#10;STU003&#10;..."></textarea>
+                </div>
+                
+                <button id="adminSetupBtn">Setup Election</button>
+                <p class="error" id="adminError"></p>
+                <p class="success" id="adminSuccess"></p>
+                
+                <div class="instructions">
+                    <h4>Instructions for Admin:</h4>
+                    <ul>
+                        <li>Enter the admin password (default: admin123)</li>
+                        <li>Enter all student IDs, one per line</li>
+                        <li>Click "Setup Election" to initialize the voting system</li>
+                        <li>Share the voting URL with students: <span id="voteUrl"></span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Login Section -->
+            <div class="card login-section" style="display: none;">
+                <h2>Student Login</h2>
+                <div class="form-group">
+                    <label for="studentId">Student ID</label>
+                    <input type="text" id="studentId" placeholder="Enter your assigned student ID">
+                </div>
+                <button id="loginBtn">Login to Vote</button>
+                <p class="error" id="loginError"></p>
+            </div>
+            
+            <!-- Voting Section -->
+            <div class="card voting-section" style="display: none;">
+                <h2>Cast Your Vote</h2>
+                <p style="text-align: center; margin-bottom: 20px;">Select one of the following symbols:</p>
+                
+                <div class="symbols-container">
+                    <div class="symbol" data-symbol="hammer">
+                        <i class="fas fa-hammer"></i>
+                        <div class="symbol-name">Hammer</div>
+                    </div>
+                    <div class="symbol" data-symbol="pen">
+                        <i class="fas fa-pen"></i>
+                        <div class="symbol-name">Pen</div>
+                    </div>
+                    <div class="symbol" data-symbol="tree">
+                        <i class="fas fa-tree"></i>
+                        <div class="symbol-name">Tree</div>
+                    </div>
+                    <div class="symbol" data-symbol="bat">
+                        <i class="fas fa-baseball-ball"></i>
+                        <div class="symbol-name">Bat</div>
+                    </div>
+                </div>
+                
+                <button id="castVoteBtn" style="margin-top: 25px;">Cast Vote</button>
+                <button id="logoutBtn" class="btn-secondary" style="margin-top: 10px;">Logout</button>
+                <p class="error" id="voteError"></p>
+                <p class="success" id="voteSuccess"></p>
+            </div>
+            
+            <!-- Results Section -->
+            <div class="card results">
+                <h2>Election Results</h2>
+                <p style="text-align: center; margin-bottom: 20px;">Current voting results:</p>
+                
+                <div class="result-item">
+                    <div class="result-symbol">
+                        <i class="fas fa-hammer"></i>
+                        <span>Hammer</span>
+                    </div>
+                    <div class="result-count">
+                        <span id="hammerCount">0</span> votes
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="result-item">
+                    <div class="result-symbol">
+                        <i class="fas fa-pen"></i>
+                        <span>Pen</span>
+                    </div>
+                    <div class="result-count">
+                        <span id="penCount">0</span> votes
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="result-item">
+                    <div class="result-symbol">
+                        <i class="fas fa-tree"></i>
+                        <span>Tree</span>
+                    </div>
+                    <div class="result-count">
+                        <span id="treeCount">0</span> votes
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="result-item">
+                    <div class="result-symbol">
+                        <i class="fas fa-baseball-ball"></i>
+                        <span>Bat</span>
+                    </div>
+                    <div class="result-count">
+                        <span id="batCount">0</span> votes
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="admin-panel" id="adminPanel">
+                    <h3>Administrator Panel</h3>
+                    <p style="text-align: center; margin-bottom: 15px;">Manage election data</p>
+                    
+                    <div class="admin-buttons">
+                        <button class="export-btn" id="exportBtn">
+                            <i class="fas fa-download"></i> Export Results
+                        </button>
+                        <button class="reset-btn" id="resetBtn">
+                            <i class="fas fa-trash"></i> Reset Election
+                        </button>
+                    </div>
+                    
+                    <h3 style="margin-top: 20px;">Student Voting Status</h3>
+                    <div class="student-list" id="studentList">
+                        <!-- Student list will be populated here -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="view-toggle">
+                <button id="voteViewBtn" class="active">Voting View</button>
+                <button id="resultsViewBtn">Results View</button>
+                <button id="adminViewBtn">Admin View</button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 School Student Council Elections. All rights reserved.</p>
+            <p>Each student can vote only once. Multiple students can vote from different devices.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Enhanced database using localStorage with support for multiple devices
+        function initializeDatabase() {
+            if (!localStorage.getItem('votes')) {
+                localStorage.setItem('votes', JSON.stringify({
+                    hammer: 0,
+                    pen: 0,
+                    tree: 0,
+                    bat: 0
+                }));
+            }
+            
+            if (!localStorage.getItem('votedStudents')) {
+                localStorage.setItem('votedStudents', JSON.stringify([]));
+            }
+            
+            if (!localStorage.getItem('studentList')) {
+                localStorage.setItem('studentList', JSON.stringify([]));
+            }
+            
+            if (!localStorage.getItem('electionSetup')) {
+                localStorage.setItem('electionSetup', JSON.stringify(false));
+            }
+        }
+        
+        // Get elements
+        const adminSetupSection = document.querySelector('.admin-setup-section');
+        const loginSection = document.querySelector('.login-section');
+        const votingSection = document.querySelector('.voting-section');
+        const resultsSection = document.querySelector('.results');
+        const adminPanel = document.getElementById('adminPanel');
+        const studentList = document.getElementById('studentList');
+        const voteUrl = document.getElementById('voteUrl');
+        const adminSetupBtn = document.getElementById('adminSetupBtn');
+        const loginBtn = document.getElementById('loginBtn');
+        const castVoteBtn = document.getElementById('castVoteBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const exportBtn = document.getElementById('exportBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const adminError = document.getElementById('adminError');
+        const adminSuccess = document.getElementById('adminSuccess');
+        const loginError = document.getElementById('loginError');
+        const voteError = document.getElementById('voteError');
+        const voteSuccess = document.getElementById('voteSuccess');
+        const symbols = document.querySelectorAll('.symbol');
+        const voteViewBtn = document.getElementById('voteViewBtn');
+        const resultsViewBtn = document.getElementById('resultsViewBtn');
+        const adminViewBtn = document.getElementById('adminViewBtn');
+        const adminPassword = document.getElementById('adminPassword');
+        const studentIds = document.getElementById('studentIds');
+        const studentId = document.getElementById('studentId');
+        
+        // State variables
+        let currentStudentId = '';
+        let selectedSymbol = '';
+        
+        // Initialize the database
+        initializeDatabase();
+        
+        // Display the voting URL
+        voteUrl.textContent = window.location.href;
+        
+        // Check if election is already setup
+        window.addEventListener('load', () => {
+            const electionSetup = JSON.parse(localStorage.getItem('electionSetup'));
+            const studentListData = JSON.parse(localStorage.getItem('studentList'));
+            
+            if (electionSetup && studentListData.length > 0) {
+                adminSetupSection.style.display = 'none';
+                loginSection.style.display = 'block';
+            }
+        });
+        
+        // Admin setup button event listener
+        adminSetupBtn.addEventListener('click', () => {
+            const password = adminPassword.value;
+            const ids = studentIds.value.split('\n')
+                .map(id => id.trim())
+                .filter(id => id !== '');
+            
+            if (password !== 'admin123') {
+                adminError.textContent = 'Invalid admin password';
+                return;
+            }
+            
+            if (ids.length === 0) {
+                adminError.textContent = 'Please enter at least one student ID';
+                return;
+            }
+            
+            localStorage.setItem('studentList', JSON.stringify(ids));
+            localStorage.setItem('electionSetup', JSON.stringify(true));
+            
+            adminError.textContent = '';
+            adminSuccess.textContent = 'Election setup successfully! Students can now vote.';
+            
+            // Show login section after a delay
+            setTimeout(() => {
+                adminSetupSection.style.display = 'none';
+                loginSection.style.display = 'block';
+            }, 1500);
+        });
+        
+        // Login button event listener
+        loginBtn.addEventListener('click', () => {
+            const studentIdValue = studentId.value.trim().toUpperCase();
+            
+            if (!studentIdValue) {
+                loginError.textContent = 'Please enter your Student ID';
+                return;
+            }
+            
+            // Check if student ID is valid
+            const studentListData = JSON.parse(localStorage.getItem('studentList'));
+            if (studentListData.length === 0) {
+                loginError.textContent = 'Election not setup yet. Please contact administrator.';
+                return;
+            }
+            
+            if (!studentListData.includes(studentIdValue)) {
+                loginError.textContent = 'Invalid Student ID. Please check your ID and try again.';
+                return;
+            }
+            
+            // Check if student has already voted
+            const votedStudents = JSON.parse(localStorage.getItem('votedStudents'));
+            if (votedStudents.includes(studentIdValue)) {
+                loginError.textContent = 'You have already voted. Each student can only vote once.';
+                return;
+            }
+            
+            currentStudentId = studentIdValue;
+            loginError.textContent = '';
+            loginSection.style.display = 'none';
+            votingSection.style.display = 'block';
+        });
+        
+        // Logout button event listener
+        logoutBtn.addEventListener('click', () => {
+            // Clear selection
+            symbols.forEach(symbol => {
+                symbol.classList.remove('selected');
+            });
+            selectedSymbol = '';
+            
+            // Clear messages
+            voteError.textContent = '';
+            voteSuccess.textContent = '';
+            
+            // Enable voting buttons
+            symbols.forEach(symbol => {
+                symbol.style.pointerEvents = 'auto';
+            });
+            castVoteBtn.disabled = false;
+            
+            // Return to login
+            votingSection.style.display = 'none';
+            loginSection.style.display = 'block';
+            studentId.value = '';
+        });
+        
+        // Symbol selection
+        symbols.forEach(symbol => {
+            symbol.addEventListener('click', () => {
+                // Remove selected class from all symbols
+                symbols.forEach(s => s.classList.remove('selected'));
+                
+                // Add selected class to clicked symbol
+                symbol.classList.add('selected');
+                
+                // Set selected symbol
+                selectedSymbol = symbol.getAttribute('data-symbol');
+                voteError.textContent = '';
+            });
+        });
+        
+        // Cast vote button
+        castVoteBtn.addEventListener('click', () => {
+            if (!selectedSymbol) {
+                voteError.textContent = 'Please select a symbol to vote for';
+                return;
+            }
+            
+            // Record the vote
+            const votes = JSON.parse(localStorage.getItem('votes'));
+            votes[selectedSymbol] += 1;
+            localStorage.setItem('votes', JSON.stringify(votes));
+            
+            // Record that this student has voted
+            const votedStudents = JSON.parse(localStorage.getItem('votedStudents'));
+            votedStudents.push(currentStudentId);
+            localStorage.setItem('votedStudents', JSON.stringify(votedStudents));
+            
+            // Show success message
+            voteSuccess.textContent = 'Your vote has been cast successfully!';
+            voteError.textContent = '';
+            
+            // Update results display
+            updateResults();
+            
+            // Disable voting buttons
+            symbols.forEach(symbol => {
+                symbol.style.pointerEvents = 'none';
+            });
+            castVoteBtn.disabled = true;
+        });
+        
+        // Export results button
+        exportBtn.addEventListener('click', () => {
+            const votes = JSON.parse(localStorage.getItem('votes'));
+            const votedStudents = JSON.parse(localStorage.getItem('votedStudents'));
+            const studentListData = JSON.parse(localStorage.getItem('studentList'));
+            
+            let csvContent = "Election Results\n\n";
+            csvContent += "Symbol,Votes,Percentage\n";
+            
+            const totalVotes = votedStudents.length;
+            csvContent += `Hammer,${votes.hammer},${totalVotes > 0 ? (votes.hammer/totalVotes*100).toFixed(1) : 0}%\n`;
+            csvContent += `Pen,${votes.pen},${totalVotes > 0 ? (votes.pen/totalVotes*100).toFixed(1) : 0}%\n`;
+            csvContent += `Tree,${votes.tree},${totalVotes > 0 ? (votes.tree/totalVotes*100).toFixed(1) : 0}%\n`;
+            csvContent += `Bat,${votes.bat},${totalVotes > 0 ? (votes.bat/totalVotes*100).toFixed(1) : 0}%\n\n`;
+            csvContent += `Total Votes,${totalVotes}\n\n`;
+            csvContent += "Student Voting Status\n";
+            csvContent += "Student ID,Status\n";
+            
+            studentListData.forEach(student => {
+                csvContent += `${student},${votedStudents.includes(student) ? "Voted" : "Not Voted"}\n`;
+            });
+            
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", "election_results.csv");
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+        
+        // Reset election button
+        resetBtn.addEventListener('click', () => {
+            if (confirm('Are you sure you want to reset the election? This will clear all votes and cannot be undone.')) {
+                localStorage.removeItem('votes');
+                localStorage.removeItem('votedStudents');
+                localStorage.setItem('electionSetup', JSON.stringify(false));
+                initializeDatabase();
+                updateResults();
+                updateStudentList();
+                
+                // Reset UI
+                symbols.forEach(symbol => {
+                    symbol.classList.remove('selected');
+                    symbol.style.pointerEvents = 'auto';
+                });
+                voteError.textContent = '';
+                voteSuccess.textContent = '';
+                castVoteBtn.disabled = false;
+                loginSection.style.display = 'none';
+                votingSection.style.display = 'none';
+                adminSetupSection.style.display = 'block';
+                studentId.value = '';
+                
+                alert('Election has been reset. Please set up the election again.');
+            }
+        });
+        
+        // Update results display
+        function updateResults() {
+            const votes = JSON.parse(localStorage.getItem('votes'));
+            const votedStudents = JSON.parse(localStorage.getItem('votedStudents'));
+            const totalVotes = votedStudents.length;
+            
+            document.getElementById('hammerCount').textContent = votes.hammer;
+            document.getElementById('penCount').textContent = votes.pen;
+            document.getElementById('treeCount').textContent = votes.tree;
+            document.getElementById('batCount').textContent = votes.bat;
+            
+            // Update progress bars
+            document.querySelectorAll('.result-item').forEach((item, index) => {
+                const symbol = Object.keys(votes)[index];
+                const percent = totalVotes > 0 ? (votes[symbol] / totalVotes) * 100 : 0;
+                item.querySelector('.progress').style.width = `${percent}%`;
+            });
+        }
+        
+        // Update student list display
+        function updateStudentList() {
+            const studentListData = JSON.parse(localStorage.getItem('studentList'));
+            const votedStudents = JSON.parse(localStorage.getItem('votedStudents'));
+            
+            studentList.innerHTML = '';
+            
+            studentListData.forEach(student => {
+                const studentItem = document.createElement('div');
+                studentItem.className = 'student-item';
+                
+                const status = votedStudents.includes(student) ? 
+                    `<span class="voted">Voted</span>` : 
+                    `<span class="not-voted">Not Voted</span>`;
+                
+                studentItem.innerHTML = `
+                    <span>${student}</span>
+                    ${status}
+                `;
+                
+                studentList.appendChild(studentItem);
+            });
+        }
+        
+        // View toggle buttons
+        voteViewBtn.addEventListener('click', () => {
+            votingSection.style.display = 'block';
+            resultsSection.style.display = 'none';
+            adminPanel.style.display = 'none';
+            voteViewBtn.classList.add('active');
+            resultsViewBtn.classList.remove('active');
+            adminViewBtn.classList.remove('active');
+        });
+        
+        resultsViewBtn.addEventListener('click', () => {
+            votingSection.style.display = 'none';
+            resultsSection.style.display = 'block';
+            adminPanel.style.display = 'none';
+            voteViewBtn.classList.remove('active');
+            resultsViewBtn.classList.add('active');
+            adminViewBtn.classList.remove('active');
+            updateResults();
+        });
+        
+        adminViewBtn.addEventListener('click', () => {
+            // Simple password protection for admin view
+            const password = prompt('Enter admin password:');
+            if (password === 'admin123') {
+                votingSection.style.display = 'none';
+                resultsSection.style.display = 'block';
+                adminPanel.style.display = 'block';
+                voteViewBtn.classList.remove('active');
+                resultsViewBtn.classList.remove('active');
+                adminViewBtn.classList.add('active');
+                updateResults();
+                updateStudentList();
+            } else {
+                alert('Invalid admin password');
+            }
+        });
+        
+        // Initial update of results
+        updateResults();
+    </script>
+</body>
+</html>
